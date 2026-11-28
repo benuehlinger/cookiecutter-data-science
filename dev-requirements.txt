@@ -6,6 +6,7 @@ build
 chardet
 flake8
 isort
+loguru
 mkdocs
 mkdocs-material
 mkdocs-gen-files
@@ -14,6 +15,7 @@ pexpect
 pipenv
 poetry
 pytest
+python-dotenv
 termynal
 twine
 uv

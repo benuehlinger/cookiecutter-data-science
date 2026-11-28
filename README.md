@@ -1,3 +1,25 @@
+# Ben's data science starter
+
+This fork keeps DrivenData's standard project layout and adds an optional place for multi-source data engineering code.
+
+## Fork changes
+
+- Choose `include_data_engineering=Yes` to add `<module>/data_engineering/` when the code scaffold is enabled. `dataset.py` remains the dataset entry point.
+- Generated `readme.md`, `makefile`, and optional `license` use lowercase names.
+- MkDocs remains available; documentation defaults to `none`.
+- The generated readme distinguishes collection, cloud transfer, extraction, normalization, and aggregation. It also records the project's current question and evidence.
+- Skills are still being designed. This fork does not install an agent plugin or a broad modeling skill.
+
+To generate from a local checkout with CCDS installed:
+
+```bash
+ccds /path/to/cookiecutter-data-science
+```
+
+Standard options still control storage, environments, testing, code scaffolding, and documentation. Use this checkout as the template; the bare `ccds` command uses DrivenData's upstream template.
+
+The original project documentation follows.
+
 # Cookiecutter Data Science
 
 _A logical, reasonably standardized but flexible project structure for doing and sharing data science work._

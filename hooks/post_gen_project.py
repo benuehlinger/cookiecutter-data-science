@@ -100,14 +100,18 @@ write_python_version("{{ cookiecutter.python_version_number }}")
 
 write_custom_config("{{ cookiecutter.custom_config }}")
 
-# Remove LICENSE if "No license file"
+# Remove license if "No license file"
 if "{{ cookiecutter.open_source_license }}" == "No license file":
-    Path("LICENSE").unlink()
+    Path("license").unlink()
 
 # Make single quotes prettier
 # Jinja tojson escapes single-quotes with \u0027 since it's meant for HTML/JS
 pyproject_text = Path("pyproject.toml").read_text()
 Path("pyproject.toml").write_text(pyproject_text.replace(r"\u0027", "'"))
+
+# {% if cookiecutter.include_data_engineering != "Yes" %}
+shutil.rmtree(Path("{{ cookiecutter.module_name }}") / "data_engineering")
+# {% endif %}
 
 # {% if cookiecutter.include_code_scaffold == "No" %}
 # remove everything except __init__.py so result is an empty package
