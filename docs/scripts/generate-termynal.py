@@ -60,7 +60,11 @@ ccds_script = [
     ("Choose from", "1"),  # linting_and_formatting
     ("Choose from", "2"),  # open_source_license
     ("Choose from", "1"),  # docs
-    ("Choose from", "2"),  # include_code_scaffold
+    (
+        r"Select include_code_scaffold\r?\n"
+        r"    1 - Yes\r?\n    2 - No\r?\n    Choose from",
+        "1",
+    ),
 ]
 
 
@@ -139,7 +143,9 @@ def render_termynal():
 
     # replace local directory in ccds call with URL so it can be used for documentation
     output = output.replace(
-        str(CCDS_ROOT), "https://github.com/drivendataorg/cookiecutter-data-science"
+        str(CCDS_ROOT),
+        "--checkout data-engineering-starter "
+        "https://github.com/benuehlinger/cookiecutter-data-science",
     )
     return output
 

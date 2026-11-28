@@ -1,3 +1,39 @@
+# Ben's data science starter
+
+This fork keeps DrivenData's standard project layout, uses lowercase generated filenames, and adds a readme for following the research from question to findings.
+
+## Start a project from this fork
+
+Run the released CCDS command with the fork URL and branch. If you have CCDS installed, replace `uvx --from cookiecutter-data-science ccds` with `ccds`.
+
+```bash
+uvx --from cookiecutter-data-science ccds \
+    --checkout data-engineering-starter \
+    https://github.com/benuehlinger/cookiecutter-data-science
+```
+
+For a local example with uv and GNU Make, generate `source_study/`, install its dependencies, and list its commands.
+
+```bash
+uvx --from cookiecutter-data-science ccds \
+    --checkout data-engineering-starter --default-config --no-input \
+    https://github.com/benuehlinger/cookiecutter-data-science \
+    project_name="Source Study" environment_manager=uv dependency_file=pyproject.toml
+cd source_study
+uv sync
+uv run make help
+```
+
+## Fork changes
+
+- Use the standard `dataset.py` for project-specific data preparation. Add modules when the work needs them.
+- Keep manageable projects self-contained. Use the separate `bens-data-lake` repository for large datasets requiring cloud hosting or datasets shared across projects.
+- The generated `readme.md` covers the research question, dataset locations, producing repositories, run commands, and findings.
+- Generated `readme.md`, `makefile`, and optional `license` use lowercase names.
+- Documentation defaults to `none`, with an empty `docs/` directory. Choose `mkdocs` to add a documentation site.
+
+The upstream reference below describes DrivenData's template. The bare `ccds` command uses that template.
+
 # Cookiecutter Data Science
 
 _A logical, reasonably standardized but flexible project structure for doing and sharing data science work._

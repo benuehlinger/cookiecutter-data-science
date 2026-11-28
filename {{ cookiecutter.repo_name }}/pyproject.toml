@@ -9,8 +9,8 @@ description = {{ cookiecutter.description|tojson }}
 authors = [
   { name = {{ cookiecutter.author_name|tojson }} },
 ]
-{% if cookiecutter.open_source_license != 'No license file' %}license = { file = "LICENSE" }{% endif %}
-readme = "README.md"
+{% if cookiecutter.open_source_license != 'No license file' %}license = { file = "license" }{% endif %}
+readme = "readme.md"
 classifiers = [
     "Programming Language :: Python :: 3",
     {% if cookiecutter.open_source_license == 'MIT' %}"License :: OSI Approved :: MIT License"{% elif cookiecutter.open_source_license == 'BSD-3-Clause' %}"License :: OSI Approved :: BSD License"{% endif %}

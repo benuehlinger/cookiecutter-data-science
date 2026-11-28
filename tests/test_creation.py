@@ -96,8 +96,8 @@ def verify_folders(root, config):
 def verify_files(root, config):
     """Test that expected files and only expected files exist."""
     expected_files = [
-        "Makefile",
-        "README.md",
+        "makefile",
+        "readme.md",
         "pyproject.toml",
         ".env",
         ".gitignore",
@@ -116,7 +116,7 @@ def verify_files(root, config):
 
     # conditional files
     if not config["open_source_license"].startswith("No license"):
-        expected_files.append("LICENSE")
+        expected_files.append("license")
 
     if config["linting_and_formatting"] == "flake8+black+isort":
         expected_files.append("setup.cfg")
@@ -135,7 +135,7 @@ def verify_files(root, config):
     if config["docs"] == "mkdocs":
         expected_files += [
             "docs/mkdocs.yml",
-            "docs/README.md",
+            "docs/readme.md",
             "docs/docs/index.md",
             "docs/docs/getting-started.md",
         ]
