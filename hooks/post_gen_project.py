@@ -100,7 +100,6 @@ write_python_version("{{ cookiecutter.python_version_number }}")
 
 write_custom_config("{{ cookiecutter.custom_config }}")
 
-# Remove license if "No license file"
 if "{{ cookiecutter.open_source_license }}" == "No license file":
     Path("license").unlink()
 

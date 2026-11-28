@@ -60,8 +60,16 @@ ccds_script = [
     ("Choose from", "1"),  # linting_and_formatting
     ("Choose from", "2"),  # open_source_license
     ("Choose from", "1"),  # docs
-    ("Choose from", "1"),  # include_code_scaffold
-    ("Choose from", "2"),  # include_data_engineering
+    (
+        r"Select include_code_scaffold\r?\n"
+        r"    1 - Yes\r?\n    2 - No\r?\n    Choose from",
+        "1",
+    ),
+    (
+        r"Select include_data_engineering\r?\n"
+        r"    1 - No\r?\n    2 - Yes\r?\n    Choose from",
+        "2",
+    ),
 ]
 
 

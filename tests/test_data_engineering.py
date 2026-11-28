@@ -1,5 +1,3 @@
-"""Check that the optional workflow produces usable, correctly scoped projects."""
-
 import ast
 import subprocess
 import sys

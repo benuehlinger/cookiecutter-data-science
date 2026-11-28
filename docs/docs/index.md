@@ -87,53 +87,38 @@ Now that you've got your project, you're ready to go! You should do the followin
 
 ## Directory structure
 
-The directory structure of your new project will look something like this (depending on the settings that you choose):
+The example above generates the directory structure below. Files such as `.env`, `.gitignore`, and `.gitkeep` are hidden in this view. By default, `docs/` contains only `.gitkeep`. Choose `mkdocs` to include a MkDocs project.
 
 ```
-├── LICENSE            <- Open-source license if one is chosen
-├── Makefile           <- Makefile with convenience commands like `make data` or `make train`
-├── README.md          <- The top-level README for developers using this project.
-├── data
-│   ├── external       <- Data from third party sources.
-│   ├── interim        <- Intermediate data that has been transformed.
-│   ├── processed      <- The final, canonical data sets for modeling.
-│   └── raw            <- The original, immutable data dump.
-│
-├── docs               <- A default mkdocs project; see www.mkdocs.org for details
-│
-├── models             <- Trained and serialized models, model predictions, or model summaries
-│
-├── notebooks          <- Jupyter notebooks. Naming convention is a number (for ordering),
-│                         the creator's initials, and a short `-` delimited description, e.g.
-│                         `1.0-jqp-initial-data-exploration`.
-│
-├── pyproject.toml     <- Project configuration file with package metadata for 
-│                         {{ cookiecutter.module_name }} and configuration for tools like black
-│
-├── references         <- Data dictionaries, manuals, and all other explanatory materials.
-│
-├── reports            <- Generated analysis as HTML, PDF, LaTeX, etc.
-│   └── figures        <- Generated graphics and figures to be used in reporting
-│
-├── requirements.txt   <- The requirements file for reproducing the analysis environment, e.g.
-│                         generated with `pip freeze > requirements.txt`
-│
-├── setup.cfg          <- Configuration file for flake8
-│
-└── {{ cookiecutter.module_name }}   <- Source code for use in this project.
-    │
-    ├── __init__.py             <- Makes {{ cookiecutter.module_name }} a Python module
-    │
-    ├── config.py               <- Store useful variables and configuration
-    │
-    ├── dataset.py              <- Scripts to download or generate data
-    │
-    ├── features.py             <- Code to create features for modeling
-    │
-    ├── modeling                
-    │   ├── __init__.py 
-    │   ├── predict.py          <- Code to run model inference with trained models          
-    │   └── train.py            <- Code to train models
-    │
-    └── plots.py                <- Code to create visualizations   
+my_analysis/
+├── license            <- Open-source license if one is chosen
+├── makefile           <- Project commands such as `make data`
+├── readme.md          <- Project question, status, data, and run commands
+├── data/
+│   ├── external/      <- Data from third-party sources
+│   ├── interim/       <- Intermediate data that has been transformed
+│   ├── processed/     <- Final datasets for modeling
+│   └── raw/           <- Original, immutable data
+├── docs/              <- Project documentation
+├── models/            <- Trained models, predictions, or model summaries
+├── notebooks/         <- Jupyter notebooks
+├── pyproject.toml     <- Package metadata and tool configuration
+├── references/        <- Data dictionaries, manuals, and other reference materials
+├── reports/           <- Generated analysis
+│   └── figures/       <- Figures for reports
+├── requirements.txt   <- Python dependencies
+├── tests/
+│   └── test_data.py
+└── my_analysis/       <- Python source package
+    ├── __init__.py
+    ├── config.py
+    ├── data_engineering/  <- Optional package for source-specific workflow code
+    │   └── __init__.py
+    ├── dataset.py
+    ├── features.py
+    ├── modeling/
+    │   ├── __init__.py
+    │   ├── predict.py
+    │   └── train.py
+    └── plots.py
 ```
