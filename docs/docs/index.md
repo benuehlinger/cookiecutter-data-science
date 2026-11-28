@@ -112,8 +112,6 @@ my_analysis/
 └── my_analysis/       <- Python source package
     ├── __init__.py
     ├── config.py
-    ├── data_engineering/  <- Optional package for source-specific workflow code
-    │   └── __init__.py
     ├── dataset.py
     ├── features.py
     ├── modeling/

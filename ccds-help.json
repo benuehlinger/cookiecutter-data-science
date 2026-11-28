@@ -365,28 +365,5 @@
                 } 
             }
         ]
-    },
-    {
-        "field": "include_data_engineering",
-        "help": {
-            "description": "Add a data_engineering folder inside the Python package for multi-source collection, extraction, and transformations. Requires the code scaffold.",
-            "more_information": ""
-        },
-        "choices": [
-            {
-                "choice": "No",
-                "help": {
-                    "description": "Keep the standard dataset.py entry point without an extra code folder.",
-                    "more_information": ""
-                }
-            },
-            {
-                "choice": "Yes",
-                "help": {
-                    "description": "Add an importable folder and workflow guidance; source-specific jobs are implemented later.",
-                    "more_information": ""
-                }
-            }
-        ]
     }
 ]

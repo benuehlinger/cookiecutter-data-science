@@ -20,8 +20,7 @@ data/                         actual datasets, or small local samples of cloud d
 {{ cookiecutter.module_name }}/                         Python source code
 {% if cookiecutter.include_code_scaffold == 'Yes' %}  config.py                   paths and project configuration
   dataset.py                  entry point for building datasets
-{% if cookiecutter.include_data_engineering == 'Yes' %}  data_engineering/           source collection, extraction, and transformation code
-{% endif %}  features.py                 predictors built from prepared datasets
+  features.py                 predictors built from prepared datasets
   modeling/                   model fitting and prediction code
   plots.py                    figures and visual summaries
 {% endif %}notebooks/                    exploration and explanation; number notebooks in reading order
@@ -35,31 +34,15 @@ pyproject.toml                package and tool configuration
 readme.md                     this project's question, state, and run instructions
 ```
 
-Code belongs in the Python package. Root `data/` contains data files. Large datasets can stay in cloud storage or database tables; their local folders need not contain full copies. Record the actual cloud locations and snapshot or partition identifiers below.
+Code belongs in the Python package. Root `data/` contains data files. Keep manageable projects self-contained, starting data preparation in `dataset.py` when the code scaffold is enabled. Add modules when the work needs them.
 
-{% if cookiecutter.include_code_scaffold == 'Yes' and cookiecutter.include_data_engineering == 'Yes' %}## Data engineering
+Use Ben's separate `bens-data-lake` repository for large datasets requiring cloud hosting or datasets shared across projects. The research project reads those datasets and keeps its own analysis, model inputs, and results. Record the producing repository, actual dataset location, and snapshot below; full local copies are optional.
 
-Use `dataset.py` to coordinate the dataset workflow. Put independently reusable source adapters and transformations in `{{ cookiecutter.module_name }}/data_engineering/`. Add modules when the project needs them; the folder starts with no source-specific implementation.
+Preserve source files unchanged and record how derived tables were produced. For changing sources, retain dated snapshots; retrieval time alone does not establish when information became public.
 
-| Step | Purpose | Example code, when needed | Evidence or output |
-| --- | --- | --- | --- |
-| Find sources | Establish whether a source can answer the question | Research and a source record in `references/` | Verified sample, coverage, access terms, availability, cost, and limitations |
-| Collect | Retrieve records from an external source | `data_engineering/ingest.py` | Immutable source files and retrieval metadata |
-| Stage in cloud storage | Copy identified files to a storage location | Existing `make sync_data_up` / `make sync_data_down`, or a project-specific transfer job | Destination, checksums or counts, and transfer result |
-| Extract | Turn documents, pages, or other unstructured inputs into rows | `data_engineering/extract.py` | Structured tables plus source locations and unresolved extraction cases |
-| Normalize and combine | Align names, IDs, dates, units, and relationships | `data_engineering/normalize.py` | Consistent tables, duplicate checks, and unmatched-record counts |
-| Aggregate | Produce the required level of detail | `data_engineering/aggregate.py` | Checked totals and an explicit definition of what one output row means |
+## Data used by this project
 
-Cloud transfer changes location. Extraction, normalization, and aggregation change content. A storage sync is not proof that the data is valid or ready to analyze. Record and implement these as distinct steps even when one command coordinates them.
-
-Use remote input/output locations directly for cloud jobs. Download a small sample for inspection when useful. Preserve original files and record how each derived table relates to them. For changing sources, retain dated snapshots; retrieval time alone does not establish when information became public.
-
-{% if cookiecutter.dataset_storage.none %}Cloud sync commands are omitted because storage was set to `none`. Add storage configuration and a transfer command only when a provider is selected.
-{% else %}The selected storage provider supplies `make sync_data_up` and `make sync_data_down`. These synchronize the `data/` directory; they do not collect external sources or release a validated dataset automatically.
-{% endif %}
-{% endif %}## Data used by this project
-
-| Dataset | Local path or cloud location | Snapshot / partition | What one row means | Producer / next user |
+| Dataset | Local path or cloud location | Snapshot / partition | What one row means | Producing repository / code |
 | --- | --- | --- | --- | --- |
 | Source data | Not selected | Not recorded | Not defined | Not implemented |
 | Prepared dataset | Not built | Not recorded | Not defined | Not implemented |

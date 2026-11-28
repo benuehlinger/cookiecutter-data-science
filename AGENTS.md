@@ -3,7 +3,7 @@
 - This repository generates projects. Keep template maintenance separate from the generated project's research and data.
 - Preserve Cookiecutter's top-level structure: data files in `data/`, source code in the generated Python package, and standard `notebooks/`, `references/`, `models/`, and `reports/` folders.
 - Use lowercase generated filenames. Preserve case when a tool requires it, including `AGENTS.md` and `SKILL.md`. Do not introduce numbered top-level workflow folders.
-- Keep data engineering optional and inside the generated Python package. Simple projects may use `dataset.py` alone.
+- Start project-specific data preparation in `dataset.py`; add modules as actual work requires them. Keep manageable projects self-contained. Use Ben's separate `bens-data-lake` repository for large datasets requiring cloud hosting or datasets shared across projects. Document the producing repository, dataset location, and snapshot in the project readme.
 - Distinguish source collection, cloud transfer, extraction, normalization, and aggregation. Storage location and dataset transformation are separate concerns. Cloud settings and jobs do not require full local data copies.
 - Default documentation to `none`; retain MkDocs as an option. Keep one human project readme with the question, current state, dataset locations, run commands, evidence, and next step.
 - New skills are still under discussion. Do not recreate a broad model-development skill or add a skill catalog without a concrete requested action.

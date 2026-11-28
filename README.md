@@ -1,6 +1,6 @@
 # Ben's data science starter
 
-This fork keeps DrivenData's standard project layout and adds an optional place for multi-source data engineering code.
+This fork keeps DrivenData's standard project layout, uses lowercase generated filenames, and adds a readme for following the research from question to findings.
 
 ## Start a project from this fork
 
@@ -18,8 +18,7 @@ For a local example with uv and GNU Make, generate `source_study/`, install its 
 uvx --from cookiecutter-data-science ccds \
     --checkout data-engineering-starter --default-config --no-input \
     https://github.com/benuehlinger/cookiecutter-data-science \
-    project_name="Source Study" environment_manager=uv dependency_file=pyproject.toml \
-    include_data_engineering=Yes
+    project_name="Source Study" environment_manager=uv dependency_file=pyproject.toml
 cd source_study
 uv sync
 uv run make help
@@ -27,8 +26,9 @@ uv run make help
 
 ## Fork changes
 
-- Choose `include_data_engineering=Yes` with the code scaffold enabled to add `<module>/data_engineering/`. Use `dataset.py` to coordinate dataset creation.
-- The generated `readme.md` covers the research question, dataset locations, run commands, and findings. It describes source collection, cloud transfer, extraction, normalization, and aggregation for projects that enable data engineering.
+- Use the standard `dataset.py` for project-specific data preparation. Add modules when the work needs them.
+- Keep manageable projects self-contained. Use the separate `bens-data-lake` repository for large datasets requiring cloud hosting or datasets shared across projects.
+- The generated `readme.md` covers the research question, dataset locations, producing repositories, run commands, and findings.
 - Generated `readme.md`, `makefile`, and optional `license` use lowercase names.
 - Documentation defaults to `none`, with an empty `docs/` directory. Choose `mkdocs` to add a documentation site.
 

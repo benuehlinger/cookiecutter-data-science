@@ -76,8 +76,6 @@ def verify_folders(root, config):
         expected_dirs += [
             f"{config['module_name']}/modeling",
         ]
-        if config.get("include_data_engineering", "No") == "Yes":
-            expected_dirs.append(f"{config['module_name']}/data_engineering")
 
     if config["docs"] == "mkdocs":
         expected_dirs += ["docs/docs"]
@@ -133,10 +131,6 @@ def verify_files(root, config):
             f"{config['module_name']}/modeling/predict.py",
             f"{config['module_name']}/plots.py",
         ]
-        if config.get("include_data_engineering", "No") == "Yes":
-            expected_files.append(
-                f"{config['module_name']}/data_engineering/__init__.py"
-            )
 
     if config["docs"] == "mkdocs":
         expected_files += [

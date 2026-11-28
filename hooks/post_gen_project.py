@@ -108,10 +108,6 @@ if "{{ cookiecutter.open_source_license }}" == "No license file":
 pyproject_text = Path("pyproject.toml").read_text()
 Path("pyproject.toml").write_text(pyproject_text.replace(r"\u0027", "'"))
 
-# {% if cookiecutter.include_data_engineering != "Yes" %}
-shutil.rmtree(Path("{{ cookiecutter.module_name }}") / "data_engineering")
-# {% endif %}
-
 # {% if cookiecutter.include_code_scaffold == "No" %}
 # remove everything except __init__.py so result is an empty package
 for generated_path in Path("{{ cookiecutter.module_name }}").iterdir():

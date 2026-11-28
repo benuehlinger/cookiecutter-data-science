@@ -65,11 +65,6 @@ ccds_script = [
         r"    1 - Yes\r?\n    2 - No\r?\n    Choose from",
         "1",
     ),
-    (
-        r"Select include_data_engineering\r?\n"
-        r"    1 - No\r?\n    2 - Yes\r?\n    Choose from",
-        "2",
-    ),
 ]
 
 
