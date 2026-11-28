@@ -1,6 +1,7 @@
-Getting started
-===============
+# Getting started
 
-This is where you describe how to get set up on a clean install, including the
-commands necessary to get the raw data (using the `sync_data_from_s3` command,
-for example), and then how to make the cleaned, final data sets.
+See `readme.md` in the project root for the project setup and dataset instructions.
+Run `make help` from the project root with the project's Python environment active.
+{% if not cookiecutter.dataset_storage.none %}
+Once you have access to the configured cloud storage, run `make sync_data_down` to copy files into `data/`.
+{% endif %}

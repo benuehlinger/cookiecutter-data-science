@@ -68,7 +68,7 @@ Use remote input/output locations directly for cloud jobs. Download a small samp
 
 ## Run the project
 
-Run `make` to list the available commands. Record the actual environment, resolved dependency versions, execution locations, and pipeline commands here as they are implemented. A generated code scaffold contains examples, not a working source pipeline or a fitted model.
+Run `make help` from the project root with the project's Python environment active. Record the environment, dependency versions, and commands for each pipeline step here as you add them.
 
 {% if cookiecutter.docs == 'mkdocs' %}MkDocs was selected. Its site configuration lives in `docs/`; maintain project instructions here and link longer documentation as needed.
 {% else %}MkDocs is disabled. This readme, notebooks, and saved reports are sufficient to begin documenting the work.
